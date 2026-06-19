@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loading... — Best AI Tools 2026</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container">
+            <a href="index.html" class="logo"><span class="logo-icon">&#9889;</span> AI Tools 2026</a>
+            <nav class="main-nav" id="mainNav">
+                <a href="index.html">Home</a>
+                <a href="index.html#tools">Tools</a>
+                <a href="index.html#compare">Compare</a>
+                <a href="index.html#how">How We Review</a>
+                <a href="index.html#contact">Newsletter</a>
+            </nav>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+        </div>
+    </header>
+
+    <!-- Post Hero -->
+    <section class="post-hero">
+        <div class="container">
+            <div class="post-hero-top">
+                <div class="post-hero-icon" id="postIcon"></div>
+                <span class="post-hero-tag" id="postTag"></span>
+            </div>
+            <h1 id="postTitle"></h1>
+            <div class="post-meta">
+                <span id="postMaker"></span>
+                <span>&#183;</span>
+                <span id="postDate"></span>
+                <span>&#183;</span>
+                <span id="postRead"></span>
+                <span>&#183;</span>
+                <span id="postRating" style="color:var(--accent);font-weight:700;"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Post Content -->
+    <article class="post-content">
+        <a href="index.html" class="back-link">&#8592; Back to all tools</a>
+
+        <div class="post-info-bar" id="infoBar">
+            <div class="post-info-item">
+                <span class="post-info-label">Rating</span>
+                <span class="post-info-value" id="infoRating"></span>
+            </div>
+            <div class="post-info-item">
+                <span class="post-info-label">Pricing</span>
+                <span class="post-info-value" id="infoPricing"></span>
+            </div>
+            <div class="post-info-item">
+                <span class="post-info-label">Category</span>
+                <span class="post-info-value" id="infoCategory"></span>
+            </div>
+            <div class="post-info-item">
+                <span class="post-info-label">Maker</span>
+                <span class="post-info-value" id="infoMaker"></span>
+            </div>
+        </div>
+
+        <div id="postBody"></div>
+    </article>
+
+    <!-- Related Tools -->
+    <section class="related-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Related Tools</h2>
+            </div>
+            <div class="related-grid" id="relatedGrid"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand-wrap">
+                    <div class="footer-brand">
+                        <span class="logo-icon" style="width:32px;height:32px;font-size:.9rem;">&#9889;</span> AI Tools 2026
+                    </div>
+                    <p>Honest reviews and comparisons of the AI tools that matter.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Navigation</h4>
+                    <a href="index.html">Home</a>
+                    <a href="index.html#tools">Tools</a>
+                    <a href="index.html#compare">Compare</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Top Reviews</h4>
+                    <a href="post.html?id=1">ChatGPT-5</a>
+                    <a href="post.html?id=2">Claude 4</a>
+                    <a href="post.html?id=3">Midjourney v7</a>
+                    <a href="post.html?id=4">Copilot X</a>
+                </div>
+                <div class="footer-col">
+                    <h4>More</h4>
+                    <a href="post.html?id=5">Runway Gen-4</a>
+                    <a href="post.html?id=6">NotebookLM</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 Best AI Tools. All rights reserved.</span>
+                <div class="footer-socials">
+                    <a href="#">Twitter</a>
+                    <a href="#">YouTube</a>
+                    <a href="#">GitHub</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="posts.js"></script>
+    <script>
+    // Mobile menu
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    if (menuToggle) {
+        menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
+        document.addEventListener('click', (e) => {
+            if (!menuToggle.contains(e.target) && !mainNav.contains(e.target)) mainNav.classList.remove('open');
+        });
+    }
+
+    // Load post
+    const params = new URLSearchParams(window.location.search);
+    const postId = parseInt(params.get('id'));
+    const post = aiTools.find(p => p.id === postId);
+
+    if (!post) {
+        window.location.href = 'index.html';
+    } else {
+        document.title = post.title + ' — Best AI Tools 2026';
+        document.getElementById('postIcon').innerHTML = post.icon;
+        document.getElementById('postTag').textContent = post.tag;
+        document.getElementById('postTitle').textContent = post.title;
+        document.getElementById('postMaker').textContent = post.maker;
+        document.getElementById('postDate').textContent = post.date;
+        document.getElementById('postRead').textContent = post.readTime;
+        document.getElementById('postRating').textContent = '★ ' + post.rating + '/5';
+        document.getElementById('infoRating').textContent = '★ ' + post.rating + '/5';
+        document.getElementById('infoPricing').textContent = post.pricing;
+        document.getElementById('infoCategory').textContent = post.tag;
+        document.getElementById('infoMaker').textContent = post.maker;
+        document.getElementById('postBody').innerHTML = post.content;
+
+        // Related
+        const relatedGrid = document.getElementById('relatedGrid');
+        post.related.forEach(rid => {
+            const r = aiTools.find(p => p.id === rid);
+            if (r) {
+                relatedGrid.innerHTML += `
+                    <article class="tool-card">
+                        <a href="post.html?id=${r.id}">
+                            <div class="tool-card-header">
+                                <div class="tool-card-icon" style="background:linear-gradient(135deg,var(--primary),var(--primary-light));">${r.icon}</div>
+                                <span class="tool-card-rating">${r.rating}</span>
+                            </div>
+                            <div class="tool-card-body">
+                                <span class="tool-card-tag">${r.tag}</span>
+                                <h3>${r.title}</h3>
+                                <span class="read-more">Read Review &#8594;</span>
+                            </div>
+                            <div class="tool-card-footer">
+                                <span class="tool-card-meta">${r.maker}</span>
+                                <span class="tool-card-price">${r.pricing}</span>
+                            </div>
+                        </a>
+                    </article>`;
+            }
+        });
+    }
+    </script>
+
+</body>
+</html>
